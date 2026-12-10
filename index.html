@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asenso's Creative | Photography</title>
+  <meta name="description" content="Asenso's Creative: graduation, couples and portrait photography.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body> 
+<!-- ===== bruhhh ===== -->
+  <!-- ===== NAV ===== -->
+  <header class="nav" id="nav">
+    <a href="#top" class="logo">Asenso's <em>Creative</em></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#sessions">Sessions</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="top">
+    <div class="collage">
+      <div class="tile t1"><img src="images/liftengage.jpg" alt="Engagement"></div>
+      <div class="tile t2"><img src="images/goterps.jpg" alt="Graduation"></div>
+      <div class="tile t3"><img src="images/horse.jpg" alt="Horse portrait"></div>
+      <div class="tile t4"><img src="images/party.jpg" alt="Beach session"></div>
+      <div class="tile t5"><img src="images/harvard.jpg" alt="Couple"></div>
+    </div>
+    <div class="hero-content">
+      <h1>Asenso's <em>Creative</em></h1>
+      <p>Photography</p>
+    </div>
+    <a href="#work" class="scroll-hint" aria-label="Scroll to work">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+  </section>
+
+  <!-- ===== WORK ===== -->
+  <section class="work" id="work">
+    <div class="filters" id="filters">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="couples">Couples</button>
+      <button class="filter" data-filter="grad">Graduation</button>
+      <button class="filter" data-filter="portraits">Portraits</button>
+    </div>
+
+    <div class="gallery" id="gallery">
+      <figure class="g-item wide" data-cat="couples"><img src="images/engage.jpg" alt="Engagement session" loading="lazy"></figure>
+      <figure class="g-item" data-cat="grad"><img src="images/harvard.jpg" alt="Harvard graduation" loading="lazy"></figure>
+      <figure class="g-item" data-cat="portraits"><img src="images/horse.jpg" alt="Horse portrait" loading="lazy"></figure>
+      <figure class="g-item" data-cat="grad"><img src="images/goterps.jpg" alt="Maryland graduation" loading="lazy"></figure>
+      <figure class="g-item" data-cat="portraits"><img src="images/beach.jpg" alt="Beach session" loading="lazy"></figure>
+      <figure class="g-item" data-cat="portraits"><img src="images/stairs.jpg" alt="Portrait on stairs" loading="lazy"></figure>
+      <figure class="g-item" data-cat="portraits"><img src="images/party.jpg" alt="Think Fast!" loading="lazy"></figure>
+
+      <figure class="g-item wide" data-cat="couples"><img src="images/liftengage.jpg" alt="Couple engagement" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- ===== SESSIONS ===== -->
+  <section class="sessions" id="sessions">
+    <div class="session">
+      <h3>Graduation</h3>
+      <p>from $50</p>
+    </div>
+    <div class="session">
+      <h3>Couples</h3>
+      <p>from $50</p>
+    </div>
+    <div class="session">
+      <h3>Portraits</h3>
+      <p>from $50</p>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <h2>Book a session</h2>
+    <form class="contact-form" id="contactForm">
+      <input type="text" name="name" placeholder="Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <select name="session">
+        <option>Graduation</option>
+        <option>Couples</option>
+        <option>Portraits</option>
+      </select>
+      <input type="date" name="date">
+      <textarea name="message" rows="3" placeholder="Message"></textarea>
+      <button type="submit" class="btn">Send</button>
+      <p class="form-note" id="formNote"></p>
+    </form>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <span>© <span id="year"></span> Asenso's Creative</span>
+    <div class="footer-links">
+      <a href="mailto:hello@asensoscreative.com">Email</a>
+      <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </footer>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+    <img src="" alt="" id="lbImg">
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next">›</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
