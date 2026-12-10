@@ -116,6 +116,20 @@ em { font-style: italic; }
 .g-item.hide { display: none; }
 @media (min-width: 1400px) { .gallery { grid-auto-rows: 440px; } }
 
+/* ===== About ===== */
+.about {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: center;
+  max-width: 1150px; margin: 0 auto; padding: 4rem 4vw 6rem;
+}
+.about-img { aspect-ratio: 4 / 5; overflow: hidden; background: var(--soft); }
+.about-text { max-width: 440px; }
+.label { font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.2rem; }
+.about-text h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 4.5vw, 3.4rem); line-height: 1.05; margin-bottom: 1.5rem; }
+.about-text p:not(.label) { color: #555; line-height: 1.8; margin-bottom: 2rem; }
+.link-arrow { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: .3rem; }
+.link-arrow span { display: inline-block; transition: transform .3s; }
+.link-arrow:hover span { transform: translateX(6px); }
+
 /* ===== Sessions ===== */
 .sessions {
   display: grid; grid-template-columns: repeat(3, 1fr);
@@ -161,7 +175,9 @@ em { font-style: italic; }
   opacity: 0; pointer-events: none; transition: opacity .3s;
 }
 .lightbox.open { opacity: 1; pointer-events: auto; }
-.lightbox img { width: auto; height: auto; max-width: 100%; max-height: 88vh; object-fit: contain; }
+.lb-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.lightbox img { width: auto; height: auto; max-width: 100%; max-height: 84vh; object-fit: contain; will-change: transform, opacity; user-select: none; -webkit-user-drag: none; }
+.lb-count { position: absolute; bottom: 1.6rem; left: 50%; transform: translateX(-50%); font-size: .75rem; letter-spacing: .2em; color: var(--muted); }
 .lb-btn { position: absolute; background: none; border: 0; font: 300 2.4rem var(--sans); color: var(--ink); cursor: pointer; opacity: .6; transition: opacity .2s; }
 .lb-btn:hover { opacity: 1; }
 .lb-close { top: 1.2rem; right: 2rem; }
@@ -196,9 +212,40 @@ em { font-style: italic; }
   .scroll-hint { width: 48px; height: 48px; margin-left: -24px; bottom: 1.5rem; }
 
   .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 56vw; gap: 4px; }
-  .g-item:last-child.wide { grid-column: span 1; }
+  .gallery:not(.filtered) .g-item:last-child { grid-column: span 2; }
+  .about { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 2rem; }
   .sessions { grid-template-columns: 1fr; padding-top: 2rem; }
   .session + .session { border-left: 0; border-top: 1px solid var(--line); }
   .lightbox { padding: 1rem; }
   .lb-prev, .lb-next { top: auto; bottom: 1rem; transform: none; }
 }
+
+/* ===== "Other" session text box ===== */
+.other-input { display: none; animation: otherIn .35s ease; }
+.other-input.show { display: block; }
+@keyframes otherIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* ===== Floating arrows (up / down) ===== */
+section { scroll-margin-top: 64px; }
+.float-nav {
+  position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 40;
+  display: flex; flex-direction: column; gap: 8px;
+  opacity: 0; transform: translateY(12px); pointer-events: none;
+  transition: opacity .4s, transform .4s;
+}
+.float-nav.show { opacity: 1; transform: none; pointer-events: auto; }
+.float-nav button {
+  width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.18);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4);
+  border: 1px solid rgba(30,30,30,.35);
+  box-shadow: 0 4px 18px rgba(0,0,0,.08);
+  transition: background .3s, border-color .3s, opacity .3s, transform .3s;
+}
+.float-nav svg { width: 20px; height: 20px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+.float-nav button:hover { background: var(--ink); border-color: var(--ink); }
+.float-nav button:hover svg { stroke: #fff; }
+.float-nav #toNext.gone { opacity: 0; transform: scale(.6); pointer-events: none; }
+body.lb-open .float-nav { opacity: 0; pointer-events: none; }
+@media (max-width: 760px) { .float-nav { right: 1rem; bottom: 1rem; } .float-nav button { width: 42px; height: 42px; } }

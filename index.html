@@ -10,8 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body> 
-<!-- ===== bruhhh ===== -->
+<body>
+
   <!-- ===== NAV ===== -->
   <header class="nav" id="nav">
     <a href="#top" class="logo">Asenso's <em>Creative</em></a>
@@ -20,6 +20,7 @@
     </button>
     <nav class="nav-links">
       <a href="#work">Work</a>
+      <a href="#about">About</a>
       <a href="#sessions">Sessions</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -31,12 +32,12 @@
       <div class="tile t1"><img src="images/liftengage.jpg" alt="Engagement"></div>
       <div class="tile t2"><img src="images/goterps.jpg" alt="Graduation"></div>
       <div class="tile t3"><img src="images/horse.jpg" alt="Horse portrait"></div>
-      <div class="tile t4"><img src="images/party.jpg" alt="Beach session"></div>
-      <div class="tile t5"><img src="images/harvard.jpg" alt="Couple"></div>
+      <div class="tile t4"><img src="images/beach.jpg" alt="Beach session"></div>
+      <div class="tile t5"><img src="images/harvard.jpg" alt="Harvard graduation"></div>
     </div>
     <div class="hero-content">
       <h1>Asenso's <em>Creative</em></h1>
-      <p>Photography</p>
+      <p>Capturing Your Moments</p>
     </div>
     <a href="#work" class="scroll-hint" aria-label="Scroll to work">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -60,8 +61,20 @@
       <figure class="g-item" data-cat="portraits"><img src="images/beach.jpg" alt="Beach session" loading="lazy"></figure>
       <figure class="g-item" data-cat="portraits"><img src="images/stairs.jpg" alt="Portrait on stairs" loading="lazy"></figure>
       <figure class="g-item" data-cat="portraits"><img src="images/party.jpg" alt="Think Fast!" loading="lazy"></figure>
+      <figure class="g-item" data-cat="couples"><img src="images/liftengage.jpg" alt="Couple engagement" loading="lazy"></figure>
+    </div>
+  </section>
 
-      <figure class="g-item wide" data-cat="couples"><img src="images/liftengage.jpg" alt="Couple engagement" loading="lazy"></figure>
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="about-img">
+      <img src="images/smilee.jpg" alt="Juanita, the photographer behind Asenso's Creative" loading="lazy">
+    </div>
+    <div class="about-text">
+      <p class="label">About me</p>
+      <h2>The eye behind <em>the lens</em></h2>
+      <p>Hi my name is Juanita! I am a freelance photographer based in the dc, maryland, virginia area. I am passionate about capturing authentic moments and creating images that help tell your story. Feel free to reach out with any questions!</p>
+      <a href="#contact" class="link-arrow">Let's work together <span>→</span></a>
     </div>
   </section>
 
@@ -69,21 +82,21 @@
   <section class="sessions" id="sessions">
     <div class="session">
       <h3>Graduation</h3>
-      <p>from $50</p>
+      <p>Cap, gown &amp; campus</p>
     </div>
     <div class="session">
       <h3>Couples</h3>
-      <p>from $50</p>
+      <p>Engagements &amp; date nights</p>
     </div>
     <div class="session">
       <h3>Portraits</h3>
-      <p>from $50</p>
+      <p>Solo, friends &amp; pets</p>
     </div>
   </section>
 
   <!-- ===== CONTACT ===== -->
   <section class="contact" id="contact">
-    <h2>Book a session</h2>
+    <h2>Request a session</h2>
     <form class="contact-form" id="contactForm">
       <input type="text" name="name" placeholder="Name" required>
       <input type="email" name="email" placeholder="Email" required>
@@ -91,7 +104,9 @@
         <option>Graduation</option>
         <option>Couples</option>
         <option>Portraits</option>
+        <option>Other</option>
       </select>
+      <input type="text" name="other" id="otherInput" class="other-input" placeholder="What kind of session?">
       <input type="date" name="date">
       <textarea name="message" rows="3" placeholder="Message"></textarea>
       <button type="submit" class="btn">Send</button>
@@ -108,12 +123,23 @@
     </div>
   </footer>
 
+  <!-- ===== FLOATING ARROWS (follow you down the page) ===== -->
+  <div class="float-nav" id="floatNav">
+    <button id="toTop" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+    </button>
+    <button id="toNext" aria-label="Next section">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+  </div>
+
   <!-- ===== LIGHTBOX ===== -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
     <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">‹</button>
-    <img src="" alt="" id="lbImg">
+    <div class="lb-stage"><img src="" alt="" id="lbImg"></div>
     <button class="lb-btn lb-next" id="lbNext" aria-label="Next">›</button>
+    <p class="lb-count" id="lbCount"></p>
   </div>
 
   <script src="script.js"></script>
