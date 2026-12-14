@@ -1,12 +1,13 @@
 /* ===== Colors & fonts =====
+   --bg = page background (soft misty gray, easier on the eyes than pure white).
    --blush = soft pastel blue, --rose = deeper blue accent.
    Change these two to recolor the whole site. */
 :root {
-  --bg: #fdfeff;
+  --bg: #eef1f4;
   --ink: #232831;
   --muted: #8d96a2;
-  --line: #e3ebf3;
-  --soft: #f2f6fb;
+  --line: #d8dfe7;
+  --soft: #e3e9ef;
   --blush: #cfe1f2;
   --rose: #6f93b8;
   --radius: 18px;
@@ -39,7 +40,7 @@ section { scroll-margin-top: 64px; }
   transition: background .3s, color .3s, padding .3s, box-shadow .3s;
 }
 .nav.scrolled {
-  background: rgba(253,254,255,.7);
+  background: rgba(238,241,244,.7);
   -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
   color: var(--ink); padding: 1rem 4vw;
   box-shadow: 0 1px 0 rgba(111,147,184,.15);
@@ -50,7 +51,7 @@ section { scroll-margin-top: 64px; }
 
 /* Inner pages (no big photo behind the menu): frosted menu from the start */
 body.inner .nav {
-  background: rgba(253,254,255,.7);
+  background: rgba(238,241,244,.7);
   -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
   color: var(--ink); padding: 1rem 4vw;
   box-shadow: 0 1px 0 rgba(111,147,184,.15);
@@ -143,7 +144,7 @@ body.inner .logo em { color: var(--rose); }
   padding: .6rem 1.2rem; transition: background .25s, color .25s, box-shadow .25s;
 }
 .filter:hover { color: var(--ink); }
-.filter.active { background: #fff; color: var(--ink); box-shadow: 0 2px 10px rgba(111,147,184,.18); }
+.filter.active { background: #f6f8fa; color: var(--ink); box-shadow: 0 2px 10px rgba(111,147,184,.18); }
 
 /* Clean even grid with soft rounded corners */
 .gallery {
@@ -229,7 +230,7 @@ body.inner .logo em { color: var(--rose); }
 /* ===== Lightbox (frosted blur) ===== */
 .lightbox {
   position: fixed; inset: 0; z-index: 100;
-  background: rgba(247,250,254,.72);
+  background: rgba(232,236,241,.72);
   -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3);
   display: flex; align-items: center; justify-content: center; padding: 4rem 5rem;
   opacity: 0; pointer-events: none; transition: opacity .3s;
@@ -294,7 +295,7 @@ body.lb-open .float-nav { opacity: 0; pointer-events: none; }
   .nav-toggle { display: block; z-index: 2; }
   .logo { position: relative; z-index: 2; }
   .nav-links {
-    position: fixed; inset: 0; background: rgba(253,254,255,.92);
+    position: fixed; inset: 0; background: rgba(238,241,244,.92);
     -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); color: var(--ink);
     flex-direction: column; align-items: center; justify-content: center; gap: 2.2rem; font-size: .9rem;
     opacity: 0; pointer-events: none; transition: opacity .3s;
@@ -363,3 +364,27 @@ body.lb-open .float-nav { opacity: 0; pointer-events: none; }
   .lightbox { padding: 1rem; }
   .lb-prev, .lb-next { top: auto; bottom: 1rem; transform: none; }
 }
+
+/* ===== Book page: session cards with blurry photos behind ===== */
+.session.photo-card {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: 3.6rem 1.5rem; background: var(--ink); color: #fff;
+  box-shadow: 0 10px 30px rgba(35,40,49,.12);
+}
+.session-bg {
+  position: absolute; inset: 0; z-index: -2;
+  filter: blur(7px) saturate(1.1); transform: scale(1.15);
+  transition: filter .6s ease, transform .8s ease;
+}
+.session.photo-card::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: rgba(0,0,0,.28); transition: background .4s;
+}
+.session.photo-card h3 { text-shadow: 0 2px 14px rgba(0,0,0,.3); }
+.session.photo-card p { color: rgba(255,255,255,.88); }
+/* On hover the photo comes into focus a little */
+.session.photo-card:hover { background: var(--ink); }
+.session.photo-card:hover .session-bg { filter: blur(2px) saturate(1.1); transform: scale(1.08); }
+.session.photo-card:hover::after { background: rgba(0,0,0,.2); }
+@media (hover: none) { .session.photo-card:hover, .session.photo-card.visible:hover { background: var(--ink); } }
+@media (max-width: 760px) { .session.photo-card { padding: 2.6rem 1rem; } }
