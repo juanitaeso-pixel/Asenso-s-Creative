@@ -479,7 +479,7 @@ body.lb-open .float-nav { opacity: 0; pointer-events: none; }
   opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s;
 }
 /* Hover: photo comes into focus and "View gallery" appears */
-.col-card:hover .col-bg { filter: blur(0); transform: scale(1.04); }
+.col-card:hover .col-bg { filter: blur(2.5px); transform: scale(1.08); }
 .col-card:hover::after { background: rgba(0,0,0,.2); }
 .col-card:hover .col-go { opacity: 1; transform: none; }
 
@@ -508,4 +508,18 @@ body.lb-open .float-nav { opacity: 0; pointer-events: none; }
 /* Respect people who turn off motion on their device */
 @media (prefers-reduced-motion: reduce) {
   .tile img { animation: none; transform: none; }
+}
+
+/* ===== Gallery page: the three collections fill the whole screen ===== */
+body.full .collections {
+  height: 100vh; max-width: none; padding: 0; gap: 4px;
+  grid-template-columns: repeat(3, 1fr);
+}
+body.full .col-card { height: 100%; min-height: 0; }
+body.full .col-title { font-size: clamp(2.4rem, 4vw, 3.6rem); }
+@media (max-width: 760px) {
+  body.full .collections { height: 100svh; grid-template-columns: 1fr; grid-template-rows: repeat(3, 1fr); gap: 3px; }
+  body.full .col-card { height: auto; }
+  body.full .col-card:first-child { padding-top: 56px; } /* keep the title clear of the menu bar */
+  body.full .col-title { font-size: 2.3rem; }
 }
