@@ -122,35 +122,38 @@ lightbox.addEventListener("touchend", (e) => {
   touchX = null;
 });
 
-// ===== Contact form (opens the visitor's email app) =====
-const YOUR_EMAIL = "hello@asensoscreative.com"; // <-- change to your real email
+// ===== Contact form =====
+// The form is turned off for now ("coming soon"). This code only runs if the form is on the page,
+// so the rest of the site keeps working without it.
+const contactForm = document.getElementById("contactForm");
+if (contactForm) {
+  const YOUR_EMAIL = "asensojulia@gmail.com";
+  const sessionSelect = contactForm.querySelector('select[name="session"]');
+  const otherInput = document.getElementById("otherInput");
 
-// Show a text box when "Other" is picked
-const sessionSelect = document.querySelector('select[name="session"]');
-const otherInput = document.getElementById("otherInput");
+  if (sessionSelect && otherInput) {
+    sessionSelect.addEventListener("change", () => {
+      const isOther = sessionSelect.value === "Other";
+      otherInput.classList.toggle("show", isOther);
+      otherInput.required = isOther;
+      if (isOther) otherInput.focus();
+    });
+  }
 
-sessionSelect.addEventListener("change", () => {
-  const isOther = sessionSelect.value === "Other";
-  otherInput.classList.toggle("show", isOther);
-  otherInput.required = isOther;
-  if (isOther) otherInput.focus();
-});
-
-document.getElementById("contactForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const f = e.target;
-  // If they picked "Other", use what they typed instead
-  const session = f.session.value === "Other" ? `Other: ${f.other.value}` : f.session.value;
-  const subject = `Session inquiry: ${session}`;
-  const body =
-    `Name: ${f.name.value}\nEmail: ${f.email.value}\n` +
-    `Session: ${session}\nDate: ${f.date.value || "Flexible"}\n\n${f.message.value}`;
-  window.location.href = `mailto:${YOUR_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  document.getElementById("formNote").textContent = "Thank you! Your email app should open now.";
-  f.reset();
-  otherInput.classList.remove("show");
-  otherInput.required = false;
-});
+  contactForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const session = f.session.value === "Other" ? `Other: ${f.other.value}` : f.session.value;
+    const subject = `Session inquiry: ${session}`;
+    const body =
+      `Name: ${f.name.value}\nEmail: ${f.email.value}\n` +
+      `Session: ${session}\nDate: ${f.date.value || "Flexible"}\n\n${f.message.value}`;
+    window.location.href = `mailto:${YOUR_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    document.getElementById("formNote").textContent = "Thank you! Your email app should open now.";
+    f.reset();
+    if (otherInput) { otherInput.classList.remove("show"); otherInput.required = false; }
+  });
+}
 
 // ===== Floating arrows: down = next section, up = back to top =====
 const floatNav = document.getElementById("floatNav");
