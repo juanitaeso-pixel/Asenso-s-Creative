@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Book | Asenso's Creative</title>
+  <title>Portraits | Asenso's Creative</title>
   <meta name="description" content="Asenso's Creative: graduation, couples and portrait photography in the DC, Maryland and Virginia area.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,42 +27,35 @@
     </button>
     <nav class="nav-links">
       <a href="index.html">Home</a>
-      <a href="gallery.html">Gallery</a>
+      <a href="gallery.html" class="active">Gallery</a>
       <a href="about.html">About</a>
-      <a href="book.html" class="active">Book</a>
+      <a href="#book">Book</a>
     </nav>
   </header>
 
   <main>
 
-    <!-- ===== BOOK PAGE ===== -->
+    <!-- ===== PORTRAITS GALLERY ===== -->
     <section class="page-head">
-      <p class="label">Let's work together</p>
-      <h1>Book a <em>Session</em></h1>
+      <a href="gallery.html" class="back-link">← All galleries</a>
+      <h1><em>Portraits</em></h1>
+      <p class="page-sub">Solo, friends &amp; pets</p>
     </section>
 
-    <section class="sessions">
-      <div class="session photo-card">
-        <img class="session-bg" src="images/goterps.jpg" alt="" aria-hidden="true">
-        <h3>Graduation</h3>
-        <p>Cap, gown &amp; campus</p>
-      </div>
-      <div class="session photo-card">
-        <img class="session-bg" src="images/engage.jpg" alt="" aria-hidden="true">
-        <h3>Couples</h3>
-        <p>Engagements &amp; date nights</p>
-      </div>
-      <div class="session photo-card">
-        <img class="session-bg" src="images/horse1.jpg" alt="" aria-hidden="true">
-        <h3>Portraits</h3>
-        <p>Solo, friends &amp; pets</p>
+    <section class="work">
+      <!-- Add more photos: copy a line below and change the file name -->
+      <div class="gallery gallery-2" id="gallery">
+        <figure class="g-item"><img src="images/horse1.jpg" alt="Horse portrait" loading="lazy"></figure>
+        <figure class="g-item"><img src="images/beach.jpg" alt="Beach session" loading="lazy"></figure>
+        <figure class="g-item"><img src="images/stairs.jpg" alt="Portrait on stairs" loading="lazy"></figure>
+        <figure class="g-item"><img src="images/party.jpg" alt="Think Fast!" loading="lazy"></figure>
       </div>
     </section>
 
-    <section class="contact">
-      <h2>Request a session</h2>
-      <p class="soon">Online booking is coming soon ♡</p>
-      <a href="mailto:asensojulia@gmail.com" class="pill-btn">Email me</a>
+    <section class="more-cols">
+      <p class="label">More galleries</p>
+      <div class="more-links"><a href="graduation.html">Graduation</a> <a href="couples.html">Couples</a></div>
+      <a href="#book" class="pill-btn">Book a session</a>
     </section>
 
   </main>
@@ -87,6 +80,15 @@
     <button id="toTop" aria-label="Back to top">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
     </button>
+  </div>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+    <div class="lb-stage"><img src="" alt="" id="lbImg"></div>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next">›</button>
+    <p class="lb-count" id="lbCount"></p>
   </div>
 
   <script src="script.js"></script>

@@ -29,40 +29,37 @@
       <a href="index.html">Home</a>
       <a href="gallery.html" class="active">Gallery</a>
       <a href="about.html">About</a>
-      <a href="book.html">Book</a>
+      <a href="#book">Book</a>
     </nav>
   </header>
 
   <main>
 
-    <!-- ===== GALLERY PAGE ===== -->
+    <!-- ===== GALLERY: pick a collection ===== -->
     <section class="page-head">
       <p class="label">Portfolio</p>
       <h1>The <em>Gallery</em></h1>
     </section>
 
-    <section class="work">
-      <div class="filters" id="filters">
-        <button class="filter active" data-filter="all">All</button>
-        <button class="filter" data-filter="couples">Couples</button>
-        <button class="filter" data-filter="grad">Graduation</button>
-        <button class="filter" data-filter="portraits">Portraits</button>
-      </div>
-
-      <div class="gallery" id="gallery">
-        <figure class="g-item wide" data-cat="couples"><img src="images/engage.jpg" alt="Engagement session" loading="lazy"></figure>
-        <figure class="g-item" data-cat="grad"><img src="images/harvard.jpg" alt="Harvard graduation" loading="lazy"></figure>
-        <figure class="g-item" data-cat="portraits"><img src="images/horse1.jpg" alt="Horse portrait" loading="lazy"></figure>
-        <figure class="g-item" data-cat="grad"><img src="images/goterps.jpg" alt="Maryland graduation" loading="lazy"></figure>
-        <figure class="g-item" data-cat="portraits"><img src="images/beach.jpg" alt="Beach session" loading="lazy"></figure>
-        <figure class="g-item" data-cat="portraits"><img src="images/stairs.jpg" alt="Portrait on stairs" loading="lazy"></figure>
-        <figure class="g-item" data-cat="portraits"><img src="images/party.jpg" alt="Think Fast!" loading="lazy"></figure>
-        <figure class="g-item" data-cat="couples"><img src="images/liftengage.jpg" alt="Couple engagement" loading="lazy"></figure>
-      </div>
-    </section>
-
-    <section class="next-cta">
-      <a href="book.html" class="pill-btn">Book a session</a>
+    <section class="collections">
+      <a href="graduation.html" class="col-card">
+        <img class="col-bg" src="images/goterps.jpg" alt="" aria-hidden="true">
+        <span class="col-title">Graduation</span>
+        <span class="col-sub">Cap, gown &amp; campus</span>
+        <span class="col-go">View gallery →</span>
+      </a>
+      <a href="couples.html" class="col-card">
+        <img class="col-bg" src="images/engage.jpg" alt="" aria-hidden="true">
+        <span class="col-title">Couples</span>
+        <span class="col-sub">Engagements &amp; date nights</span>
+        <span class="col-go">View gallery →</span>
+      </a>
+      <a href="portraits.html" class="col-card">
+        <img class="col-bg" src="images/horse1.jpg" alt="" aria-hidden="true">
+        <span class="col-title">Portraits</span>
+        <span class="col-sub">Solo, friends &amp; pets</span>
+        <span class="col-go">View gallery →</span>
+      </a>
     </section>
 
   </main>
@@ -89,14 +86,6 @@
     </button>
   </div>
 
-  <!-- ===== LIGHTBOX ===== -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
-    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">‹</button>
-    <div class="lb-stage"><img src="" alt="" id="lbImg"></div>
-    <button class="lb-btn lb-next" id="lbNext" aria-label="Next">›</button>
-    <p class="lb-count" id="lbCount"></p>
-  </div>
 
   <script src="script.js"></script>
 </body>

@@ -32,15 +32,16 @@ const gallery = document.getElementById("gallery");
 const lightbox = document.getElementById("lightbox");
 
 if (gallery) {
-  const filters = document.querySelectorAll(".filter");
+  const filters = document.querySelectorAll("[data-filter]");
   const items = [...gallery.querySelectorAll(".g-item")];
   const shown = () => items.filter((i) => !i.classList.contains("hide"));
 
   filters.forEach((btn) => {
     btn.addEventListener("click", () => {
-      filters.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      const f = btn.dataset.filter;
+      // Tapping the section that's already open goes back to "View all"
+      const f = btn.classList.contains("active") && btn.dataset.filter !== "all" ? "all" : btn.dataset.filter;
+      filters.forEach((b) => b.classList.toggle("active", b.dataset.filter === f));
+      gallery.classList.toggle("has-pick", f !== "all");
       gallery.classList.toggle("filtered", f !== "all");
       items.forEach((item) => {
         item.classList.toggle("hide", f !== "all" && item.dataset.cat !== f);
@@ -126,6 +127,47 @@ if (gallery) {
     });
   }
 }
+
+// ===== Booking pop-up (works on every page) =====
+// The pop-up is built here, so its text only lives in one place. Edit it below.
+const bookModal = document.createElement("div");
+bookModal.className = "book-modal";
+bookModal.id = "bookModal";
+bookModal.setAttribute("aria-hidden", "true");
+bookModal.setAttribute("role", "dialog");
+bookModal.setAttribute("aria-labelledby", "bookTitle");
+bookModal.innerHTML = `
+  <div class="book-panel">
+    <button class="book-close" id="bookClose" aria-label="Close">×</button>
+    <p class="label">Let's work together</p>
+    <h2 id="bookTitle">Book a <em>Session</em></h2>
+    <p class="book-soon">Online booking is coming soon ♡</p>
+    <div class="book-actions">
+      <a href="mailto:asensojulia@gmail.com" class="pill-btn">Email me</a>
+      <a href="https://instagram.com/" target="_blank" rel="noopener" class="link-arrow">Instagram <span>→</span></a>
+    </div>
+  </div>`;
+document.body.appendChild(bookModal);
+
+function openBook() {
+  setMenu(false);
+  bookModal.classList.add("open");
+  bookModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+function closeBook() {
+  bookModal.classList.remove("open");
+  bookModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  if (location.hash === "#book") history.replaceState(null, "", location.pathname + location.search);
+}
+document.querySelectorAll('a[href="#book"]').forEach((a) =>
+  a.addEventListener("click", (e) => { e.preventDefault(); openBook(); })
+);
+document.getElementById("bookClose").addEventListener("click", closeBook);
+bookModal.addEventListener("click", (e) => { if (e.target === bookModal) closeBook(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bookModal.classList.contains("open")) closeBook(); });
+if (location.hash === "#book") openBook();
 
 // ===== Back-to-top button =====
 const floatNav = document.getElementById("floatNav");
