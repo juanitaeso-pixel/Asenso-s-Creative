@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Asenso's Creative</title>
+  <meta name="description" content="Asenso's Creative: graduation, couples and portrait photography in the DC, Maryland and Virginia area.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="inner">
+
+  <!-- ===== NAV (same on every page) ===== -->
+  <header class="nav" id="nav">
+    <a href="index.html" class="logo">Asenso's <em>Creative</em></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="gallery.html" class="active">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="book.html">Book</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== GALLERY PAGE ===== -->
+    <section class="page-head">
+      <p class="label">Portfolio</p>
+      <h1>The <em>Gallery</em></h1>
+    </section>
+
+    <section class="work">
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="couples">Couples</button>
+        <button class="filter" data-filter="grad">Graduation</button>
+        <button class="filter" data-filter="portraits">Portraits</button>
+      </div>
+
+      <div class="gallery" id="gallery">
+        <figure class="g-item wide" data-cat="couples"><img src="images/engage.jpg" alt="Engagement session" loading="lazy"></figure>
+        <figure class="g-item" data-cat="grad"><img src="images/harvard.jpg" alt="Harvard graduation" loading="lazy"></figure>
+        <figure class="g-item" data-cat="portraits"><img src="images/horse1.jpg" alt="Horse portrait" loading="lazy"></figure>
+        <figure class="g-item" data-cat="grad"><img src="images/goterps.jpg" alt="Maryland graduation" loading="lazy"></figure>
+        <figure class="g-item" data-cat="portraits"><img src="images/beach.jpg" alt="Beach session" loading="lazy"></figure>
+        <figure class="g-item" data-cat="portraits"><img src="images/stairs.jpg" alt="Portrait on stairs" loading="lazy"></figure>
+        <figure class="g-item" data-cat="portraits"><img src="images/party.jpg" alt="Think Fast!" loading="lazy"></figure>
+        <figure class="g-item" data-cat="couples"><img src="images/liftengage.jpg" alt="Couple engagement" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section class="next-cta">
+      <a href="book.html" class="pill-btn">Book a session</a>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer class="footer">
+    <span>© <span id="year"></span> Asenso's Creative</span>
+    <div class="footer-links">
+      <a href="mailto:asensojulia@gmail.com">Email</a>
+      <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </footer>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <div class="float-nav" id="floatNav">
+    <button id="toTop" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+    </button>
+  </div>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+    <div class="lb-stage"><img src="" alt="" id="lbImg"></div>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next">›</button>
+    <p class="lb-count" id="lbCount"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
