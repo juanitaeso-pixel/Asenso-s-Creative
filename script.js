@@ -15,6 +15,9 @@ function setMenu(open) {
 }
 navToggle.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
 document.querySelectorAll(".nav-links a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+// Close the menu if the window gets wide again, or on Escape
+window.addEventListener("resize", () => { if (window.innerWidth > 760 && nav.classList.contains("open")) setMenu(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) setMenu(false); });
 
 // ===== Fade photos and session cards in as you scroll =====
 const observer = new IntersectionObserver((entries) => {
