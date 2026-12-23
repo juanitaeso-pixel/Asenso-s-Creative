@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Graduation | Asenso's Creative</title>
-  <meta name="description" content="Asenso's Creative: graduation, couples and portrait photography in the DC, Maryland and Virginia area.">
+  <title>Landscape | Asenso's Creative</title>
+  <meta name="description" content="Asenso's Creative: event, portrait and landscape photography in the DC, Maryland and Virginia area.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
@@ -35,24 +35,33 @@
 
   <main>
 
-    <!-- ===== GRADUATION GALLERY ===== -->
+    <!-- ===== LANDSCAPE GALLERY ===== -->
     <section class="page-head">
       <a href="gallery.html" class="back-link">← All galleries</a>
-      <h1><em>Graduation</em></h1>
-      <p class="page-sub">Cap, gown &amp; campus</p>
+      <h1><em>Landscape</em></h1>
+      <p class="page-sub">Nature, city &amp; coast</p>
     </section>
 
     <section class="work">
-      <!-- Add more photos: copy a line below and change the file name -->
+      <!-- Filter buttons. To add one, copy a line and pick a new data-filter word -->
+      <div class="filters" role="group" aria-label="Filter photos">
+        <button class="filter active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" data-filter="nature" aria-pressed="false">Nature</button>
+        <button class="filter" data-filter="city" aria-pressed="false">City</button>
+        <button class="filter" data-filter="beach" aria-pressed="false">Beach</button>
+      </div>
+
+      <!-- Add a photo: copy this line into the gallery below, then change the file name and data-cat.
+           <figure class="g-item" data-cat="nature"><img src="images/your-photo.jpg" alt="Describe the photo" loading="lazy"></figure>
+           data-cat decides which button shows it: nature, city, beach -->
       <div class="gallery gallery-2" id="gallery">
-        <figure class="g-item"><img src="images/harvard.jpg" alt="Harvard graduation" loading="lazy"></figure>
-        <figure class="g-item"><img src="images/goterps.jpg" alt="Maryland graduation" loading="lazy"></figure>
+        <figure class="g-item" data-cat="beach"><img src="images/beach.jpg" alt="Beach" loading="lazy"></figure>
       </div>
     </section>
 
     <section class="more-cols">
       <p class="label">More galleries</p>
-      <div class="more-links"><a href="couples.html">Couples</a> <a href="portraits.html">Portraits</a></div>
+      <div class="more-links"><a href="events.html">Events</a> <a href="portraits.html">Portraits</a></div>
       <a href="#book" class="pill-btn">Book a session</a>
     </section>
 

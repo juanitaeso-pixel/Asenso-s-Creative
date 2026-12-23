@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portraits | Asenso's Creative</title>
-  <meta name="description" content="Asenso's Creative: graduation, couples and portrait photography in the DC, Maryland and Virginia area.">
+  <meta name="description" content="Asenso's Creative: event, portrait and landscape photography in the DC, Maryland and Virginia area.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
@@ -43,18 +43,27 @@
     </section>
 
     <section class="work">
-      <!-- Add more photos: copy a line below and change the file name -->
+      <!-- Filter buttons. To add one, copy a line and pick a new data-filter word -->
+      <div class="filters" role="group" aria-label="Filter photos">
+        <button class="filter active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" data-filter="solo" aria-pressed="false">Solo</button>
+        <button class="filter" data-filter="couples" aria-pressed="false">Couples</button>
+        <button class="filter" data-filter="friends" aria-pressed="false">Friends</button>
+        <button class="filter" data-filter="pets" aria-pressed="false">Pets</button>
+      </div>
+
+      <!-- Add a photo: copy this line into the gallery below, then change the file name and data-cat.
+           <figure class="g-item" data-cat="solo"><img src="images/your-photo.jpg" alt="Describe the photo" loading="lazy"></figure>
+           data-cat decides which button shows it: solo, couples, friends, pets -->
       <div class="gallery gallery-2" id="gallery">
-        <figure class="g-item"><img src="images/horse1.jpg" alt="Horse portrait" loading="lazy"></figure>
-        <figure class="g-item"><img src="images/beach.jpg" alt="Beach session" loading="lazy"></figure>
-        <figure class="g-item"><img src="images/stairs.jpg" alt="Portrait on stairs" loading="lazy"></figure>
-        <figure class="g-item"><img src="images/party.jpg" alt="Think Fast!" loading="lazy"></figure>
+        <figure class="g-item" data-cat="pets"><img src="images/horse1.jpg" alt="Horse portrait" loading="lazy"></figure>
+        <figure class="g-item" data-cat="solo"><img src="images/stairs.jpg" alt="Portrait on stairs" loading="lazy"></figure>
       </div>
     </section>
 
     <section class="more-cols">
       <p class="label">More galleries</p>
-      <div class="more-links"><a href="graduation.html">Graduation</a> <a href="couples.html">Couples</a></div>
+      <div class="more-links"><a href="events.html">Events</a> <a href="landscape.html">Landscape</a></div>
       <a href="#book" class="pill-btn">Book a session</a>
     </section>
 

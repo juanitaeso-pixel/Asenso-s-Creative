@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Couples | Asenso's Creative</title>
-  <meta name="description" content="Asenso's Creative: graduation, couples and portrait photography in the DC, Maryland and Virginia area.">
+  <title>All Photos | Asenso's Creative</title>
+  <meta name="description" content="Asenso's Creative: event, portrait and landscape photography in the DC, Maryland and Virginia area.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
@@ -29,31 +29,44 @@
       <a href="index.html">Home</a>
       <a href="gallery.html" class="active">Gallery</a>
       <a href="about.html">About</a>
-      <a href="index.html#book">Book</a>
+      <a href="#book">Book</a>
     </nav>
   </header>
 
   <main>
 
-    <!-- ===== COUPLES GALLERY ===== -->
+    <!-- ===== ALL PHOTOS ===== -->
     <section class="page-head">
       <a href="gallery.html" class="back-link">← All galleries</a>
-      <h1><em>Couples</em></h1>
-      <p class="page-sub">Engagements &amp; date nights</p>
+      <h1><em>All Photos</em></h1>
     </section>
 
     <section class="work">
-      <!-- Add more photos: copy a line below and change the file name -->
+      <div class="filters" role="group" aria-label="Filter photos">
+        <button class="filter active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" data-filter="events" aria-pressed="false">Events</button>
+        <button class="filter" data-filter="portraits" aria-pressed="false">Portraits</button>
+        <button class="filter" data-filter="landscape" aria-pressed="false">Landscape</button>
+      </div>
+
+      <!-- When you add a photo to a section page, add it here too.
+           On this page data-cat is the section: events, portraits, landscape -->
       <div class="gallery gallery-2" id="gallery">
-        <figure class="g-item"><img src="images/engage.jpg" alt="Engagement session" loading="lazy"></figure>
-        <figure class="g-item"><img src="images/liftengage.jpg" alt="Couple engagement" loading="lazy"></figure>
+        <figure class="g-item" data-cat="events"><img src="images/engage.jpg" alt="Engagement session" loading="lazy"></figure>
+        <figure class="g-item" data-cat="events"><img src="images/harvard.jpg" alt="Harvard graduation" loading="lazy"></figure>
+        <figure class="g-item" data-cat="events"><img src="images/liftengage.jpg" alt="Couple engagement" loading="lazy"></figure>
+        <figure class="g-item" data-cat="events"><img src="images/goterps.jpg" alt="Maryland graduation" loading="lazy"></figure>
+        <figure class="g-item" data-cat="events"><img src="images/party.jpg" alt="Think Fast!" loading="lazy"></figure>
+        <figure class="g-item" data-cat="portraits"><img src="images/horse1.jpg" alt="Horse portrait" loading="lazy"></figure>
+        <figure class="g-item" data-cat="portraits"><img src="images/beach.jpg" alt="Beach session" loading="lazy"></figure>
+        <figure class="g-item" data-cat="portraits"><img src="images/stairs.jpg" alt="Portrait on stairs" loading="lazy"></figure>
       </div>
     </section>
 
     <section class="more-cols">
-      <p class="label">More galleries</p>
-      <div class="more-links"><a href="graduation.html">Graduation</a> <a href="portraits.html">Portraits</a></div>
-      <a href="index.html#book" class="pill-btn">Book a session</a>
+      <p class="label">Browse by section</p>
+      <div class="more-links"><a href="events.html">Events</a> <a href="portraits.html">Portraits</a> <a href="landscape.html">Landscape</a></div>
+      <a href="#book" class="pill-btn">Book a session</a>
     </section>
 
   </main>

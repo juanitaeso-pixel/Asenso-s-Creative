@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gallery | Asenso's Creative</title>
-  <meta name="description" content="Asenso's Creative: graduation, couples and portrait photography in the DC, Maryland and Virginia area.">
+  <meta name="description" content="Asenso's Creative: event, portrait and landscape photography in the DC, Maryland and Virginia area.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="full">
+<body class="inner">
 
   <!-- ===== NAV (same on every page) ===== -->
   <header class="nav" id="nav">
@@ -36,21 +36,30 @@
   <main>
 
     <!-- ===== GALLERY: pick a collection ===== -->
+    <section class="page-head gallery-head">
+      <h1><em>Gallery</em></h1>
+      <div class="gallery-actions">
+        <a href="all.html" class="see-all">See all photos</a>
+        <a href="https://instagram.com/" class="insta-btn" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dot" cx="17.2" cy="6.8" r="1"/></svg>
+        </a>
+      </div>
+    </section>
 
     <section class="collections">
-      <a href="graduation.html" class="col-card">
-        <img class="col-bg" src="images/goterps.jpg" alt="" aria-hidden="true">
-        <span class="col-title">Graduation</span>
-        <span class="col-go">View gallery →</span>
-      </a>
-      <a href="couples.html" class="col-card">
+      <a href="events.html" class="col-card">
         <img class="col-bg" src="images/engage.jpg" alt="" aria-hidden="true">
-        <span class="col-title">Couples</span>
+        <span class="col-title">Events</span>
         <span class="col-go">View gallery →</span>
       </a>
       <a href="portraits.html" class="col-card">
         <img class="col-bg" src="images/horse1.jpg" alt="" aria-hidden="true">
         <span class="col-title">Portraits</span>
+        <span class="col-go">View gallery →</span>
+      </a>
+      <a href="landscape.html" class="col-card">
+        <img class="col-bg" src="images/beach.jpg" alt="" aria-hidden="true">
+        <span class="col-title">Landscape</span>
         <span class="col-go">View gallery →</span>
       </a>
     </section>

@@ -19,6 +19,16 @@ document.querySelectorAll(".nav-links a").forEach((a) => a.addEventListener("cli
 window.addEventListener("resize", () => { if (window.innerWidth > 760 && nav.classList.contains("open")) setMenu(false); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) setMenu(false); });
 
+// ===== Home page: green background first, then each photo fades in once it has loaded =====
+document.querySelectorAll(".tile").forEach((tile) => {
+  const img = tile.querySelector("img");
+  if (!img || img.complete) return;
+  tile.classList.add("waiting");
+  const show = () => tile.classList.remove("waiting");
+  img.addEventListener("load", () => img.decode().then(show, show));
+  img.addEventListener("error", show);
+});
+
 // ===== Fade photos and session cards in as you scroll =====
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
@@ -36,17 +46,30 @@ if (gallery) {
   const items = [...gallery.querySelectorAll(".g-item")];
   const shown = () => items.filter((i) => !i.classList.contains("hide"));
 
+  // Message shown when a section has no photos yet
+  const empty = document.createElement("p");
+  empty.className = "gallery-empty";
+  empty.textContent = "Photos coming soon ♡";
+  empty.setAttribute("role", "status");
+  gallery.after(empty);
+  const checkEmpty = () => { empty.hidden = shown().length > 0; };
+  checkEmpty();
+
   filters.forEach((btn) => {
     btn.addEventListener("click", () => {
-      // Tapping the section that's already open goes back to "View all"
+      // Tapping the section that's already open goes back to "All"
       const f = btn.classList.contains("active") && btn.dataset.filter !== "all" ? "all" : btn.dataset.filter;
-      filters.forEach((b) => b.classList.toggle("active", b.dataset.filter === f));
+      filters.forEach((b) => {
+        b.classList.toggle("active", b.dataset.filter === f);
+        b.setAttribute("aria-pressed", b.dataset.filter === f);
+      });
       gallery.classList.toggle("has-pick", f !== "all");
       gallery.classList.toggle("filtered", f !== "all");
       items.forEach((item) => {
         item.classList.toggle("hide", f !== "all" && item.dataset.cat !== f);
         item.classList.add("visible");
       });
+      checkEmpty();
     });
   });
 
@@ -179,6 +202,12 @@ if (floatNav) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 }
+
+// ===== Make photos harder to save: no right-click, press-and-hold or dragging on photos =====
+const onPhoto = (e) => e.target.closest("img, .g-item, .lb-stage, .col-card, .collage");
+["contextmenu", "dragstart"].forEach((type) =>
+  document.addEventListener(type, (e) => { if (onPhoto(e)) e.preventDefault(); })
+);
 
 // ===== Footer year =====
 const year = document.getElementById("year");
