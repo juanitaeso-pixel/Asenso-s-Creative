@@ -145,7 +145,7 @@ body.inner .logo em { color: var(--rose); }
 .glass-btn.glass-solid:hover { background: var(--blush); }
 
 /* ===== Page titles (Gallery / Book) ===== */
-.page-head { padding: 9rem 4vw 2.5rem; text-align: center; }
+.page-head { padding: 6.6rem 4vw 2.2rem; text-align: center; }
 .page-head h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.05; }
 .page-head h1 em { color: var(--rose); }
 
@@ -363,7 +363,7 @@ body.lb-open .float-nav { opacity: 0; pointer-events: none; }
   body.inner .nav { padding: 1rem 5vw; }
   .nav-links a::after { display: none; }
   .nav-links a.active { color: var(--rose); }
-  .page-head { padding: 7rem 6vw 1.8rem; }
+  .page-head { padding: 5.6rem 6vw 1.6rem; }
   .page-head h1 { font-size: 2.5rem; }
   .work { padding: 0 4vw 2rem; }
   .next-cta { padding: .5rem 4vw 3.5rem; }
@@ -518,7 +518,7 @@ body.lb-open .float-nav { opacity: 0; pointer-events: none; }
 
 /* ===== Gallery page: title, Instagram icon, cards =====
    --card-radius = how rounded the cards are (0px = square). */
-.gallery-head { padding-top: 8rem; padding-bottom: 2.2rem; }
+.gallery-head { padding-top: 6.6rem; padding-bottom: 2.2rem; }
 .gallery-actions { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: 1.4rem; }
 .see-all {
   display: inline-flex; align-items: center; height: 48px; padding: 0 1.8rem; border-radius: 999px;
@@ -538,7 +538,7 @@ body.lb-open .float-nav { opacity: 0; pointer-events: none; }
 .collections { --card-radius: 0px; gap: 20px; max-width: 1300px; width: 100%; }
 .col-card { border-radius: var(--card-radius); height: min(58vh, 540px); }
 @media (max-width: 760px) {
-  .gallery-head { padding-top: 6.5rem; padding-bottom: 1.6rem; }
+  .gallery-head { padding-top: 5.6rem; padding-bottom: 1.6rem; }
   .collections { --card-radius: 0px; gap: 12px; padding: 0 5vw 3rem; }
   .col-card { height: 30vh; }
 }
@@ -615,3 +615,10 @@ img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
 .hero-content p { color: #fff; }
 body.home .nav:not(.scrolled):not(.open) .nav-links a { color: #fff; opacity: 1; }
 .glass-btn:not(.glass-solid):not(:hover) { color: #fff; background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.7); }
+
+/* ===== Gallery page: white words on the photo cards ===== */
+.col-card { color: #fff; }
+
+/* ===== Gallery pages: no description under the title ===== */
+.page-sub { display: none; }
+.page-head:not(.gallery-head) { padding-bottom: 1.5rem; }
