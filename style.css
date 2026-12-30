@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;600&display=swap");
 
 /* ===== Colors & fonts =====
    --bg = page background (soft warm off-white, easier on the eyes than pure white).
@@ -622,3 +622,219 @@ body.home .nav:not(.scrolled):not(.open) .nav-links a { color: #fff; opacity: 1;
 /* ===== Gallery pages: no description under the title ===== */
 .page-sub { display: none; }
 .page-head:not(.gallery-head) { padding-bottom: 1.5rem; }
+
+/* ===== Skinnier footer ===== */
+.footer { padding-top: .75rem; padding-bottom: .75rem; font-size: .7rem; }
+.footer-links svg { width: 15px; height: 15px; }
+
+/* ===== PHONE: everything smaller, so more fits on the screen ===== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (max-width: 760px) {
+  /* Menu bar */
+  .nav, .nav.scrolled, body.inner .nav { padding-top: .75rem; padding-bottom: .75rem; }
+  .logo::before { height: 30px; }
+  .nav-links { gap: 1.7rem; }
+  .nav-links a { font-size: .85rem; }
+
+  /* Home */
+  .hero h1 { font-size: clamp(1.3rem, 6.2vw, 1.7rem); }
+  .hero p { font-size: .62rem; margin-top: .6rem; }
+  .hero-buttons { gap: .55rem; margin-top: 1.3rem; }
+  .glass-btn { min-width: 168px; padding: .8rem 1.2rem; font-size: .65rem; }
+  .tile img { animation-name: driftSmall; } /* photos zoom in less on phones */
+
+  /* Gallery pages */
+  .page-head { padding-top: 5rem; }
+  .gallery-head { padding-top: 4.9rem; padding-bottom: 1.2rem; }
+  .page-head h1 { font-size: 1.35rem; }
+  .page-head:not(.gallery-head) { padding-bottom: 1.1rem; }
+  .back-link { font-size: .66rem; margin-bottom: .8rem; }
+  .gallery-actions { margin-top: .9rem; gap: .6rem; }
+  .see-all { height: 40px; padding: 0 1.3rem; font-size: .66rem; }
+  .insta-btn { width: 40px; height: 40px; }
+  .insta-btn svg { width: 18px; height: 18px; }
+  .collections { gap: 10px; padding-bottom: 2rem; }
+  .col-card { height: 23svh; min-height: 140px; }
+  .col-title { font-size: 1.15rem; }
+  .col-go { margin-top: .8rem; font-size: .64rem; }
+  .filters { gap: .4rem; margin-bottom: 1.3rem; }
+  .filter { font-size: .64rem; padding: .7rem .85rem; }
+  .work { padding-left: 6vw; padding-right: 6vw; }
+  .gallery.gallery-2:not(.filtered) .g-item:last-child:nth-child(odd) { width: calc(50% - 3px); } /* no more giant last photo */
+  .more-cols { padding: 1rem 4vw 2.4rem; }
+  .more-links { margin-bottom: 1.4rem; }
+  .pill-btn { padding: .8rem 1.4rem; font-size: .66rem; }
+
+  /* About */
+  .about-page { padding-top: 5.4rem; padding-bottom: 2.5rem; min-height: 0; gap: 1.4rem; }
+  .about-img { width: 58%; border-radius: 18px; }
+  .about-text h1, .about-text h2 { font-size: 1.35rem; margin-bottom: .9rem; }
+  .about-text p:not(.label) { font-size: .88rem; line-height: 1.7; margin-bottom: 1.4rem; }
+  .label { font-size: .66rem; margin-bottom: .7rem; }
+  .about-buttons { gap: 1rem; }
+  .link-arrow { font-size: .68rem; }
+
+  /* Booking pop-up */
+  .book-panel { max-width: 320px; padding: 2.2rem 1.2rem 1.8rem; }
+  .book-panel h2 { font-size: 1.2rem; }
+  .book-soon { font-size: .88rem; margin: .8rem 0 1.3rem; }
+  .book-actions { gap: 1.1rem; }
+
+  /* Footer: one skinny line, icons only */
+  .footer, body.inner .footer { flex-direction: row; justify-content: space-between; gap: .5rem; padding: .3rem 5vw; font-size: .66rem; }
+  body.inner .footer { padding-right: calc(1rem + 52px); } /* room for the back-to-top button */
+  .footer-links { gap: .2rem; }
+  .footer-links a { width: 40px; height: 40px; justify-content: center; }
+  .footer-links svg { width: 17px; height: 17px; }
+  .footer-links a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .float-nav { bottom: .3rem; }
+}
+@keyframes driftSmall {
+  0%   { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.05) translate(-1.5%, -1%); }
+}
+
+/* ===== Gallery section pages: no filter buttons (delete this line to bring them back) ===== */
+.filters { display: none; }
+.page-head:not(.gallery-head) { padding-bottom: 2rem; }
+
+/* ===== Gallery page: "See all photos" is just bold green words, Instagram icon has no circle ===== */
+.gallery-actions { gap: 0; margin-top: .7rem; }
+.see-all { height: 44px; padding: 0 0 0 .4rem; background: none; border-radius: 0; color: var(--rose); font-weight: 600; }
+.see-all { position: relative; }
+.see-all:hover { background: none; color: var(--rose); transform: none; }
+/* Same sliding line as the menu */
+.see-all::after { content: ""; position: absolute; left: .4rem; right: .18em; bottom: 9px; height: 1px; background: currentColor; transform: scaleX(0); transition: transform .3s; }
+.see-all:hover::after, .see-all:focus-visible::after { transform: scaleX(1); }
+.insta-btn { width: 44px; height: 44px; border: 0; border-radius: 0; }
+.insta-btn:hover { background: none; color: #6e7561; }
+@media (max-width: 760px) {
+  .page-head:not(.gallery-head) { padding-bottom: 1.4rem; }
+  .gallery-actions { gap: 0; margin-top: .4rem; }
+  .gallery-head { padding-bottom: .8rem; }
+  .see-all { font-size: .7rem; }
+  .insta-btn svg { width: 20px; height: 20px; }
+}
+
+/* ===== HOME: photos stay put and blur into cream as you scroll down ===== */
+.hero .collage, .frost { position: fixed; inset: 0; bottom: auto; width: 100%; height: 100vh; height: 100lvh; }
+.hero { overflow: visible; } /* so the title can float up and fade out during the slide */
+.hero .collage { z-index: 0; }
+.collage.still .tile img { animation-play-state: paused; }
+.frost { z-index: 1; pointer-events: none; overflow: hidden; }
+.frost-layer { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; will-change: opacity; }
+.frost-cream { background: rgb(223,216,201); }
+.hero-content { will-change: opacity, transform; }
+.reel-track { will-change: transform; }
+.hero-content { z-index: 2; }
+body.home .footer { position: relative; z-index: 2; background: #f1ede4; }
+
+/* "Capture your moment" page: moving photos with the title and buttons in the middle */
+.reviews {
+  position: relative; z-index: 2; overflow: hidden; scroll-margin-top: 0;
+  min-height: 100vh; min-height: 100svh; padding: 6.2rem 0 2.6rem;
+  display: flex; flex-direction: column; justify-content: center; gap: 2.4rem;
+}
+.reel { overflow: hidden; }
+.reel-track { display: flex; width: max-content; }
+.reel-track img, .reel-track canvas { display: block; height: clamp(150px, 29vh, 320px); width: auto; margin-right: 12px; flex: none; }
+.reel-track.moving { animation: reel 60s linear infinite; } /* bigger number = slower */
+.reel-back .reel-track.moving { animation-direction: reverse; }
+.reel:hover .reel-track { animation-play-state: paused; }
+@keyframes reel { to { transform: translateX(-25%); } }
+.review { text-align: center; max-width: 760px; margin: 0 auto; padding: 0 6vw; }
+.review blockquote { font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 2.4vw, 2rem); line-height: 1.45; color: var(--ink); }
+.review blockquote::before { content: "\201C"; }
+.review blockquote::after { content: "\201D"; }
+.review figcaption { margin-top: .9rem; font-size: .72rem; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; color: var(--rose); }
+@media (max-width: 760px) {
+  .reviews { padding: 5rem 0 2rem; gap: 1.7rem; }
+  .reel-track img, .reel-track canvas { height: 25svh; margin-right: 8px; }
+  .reel-track.moving { animation-duration: 45s; }
+  .review blockquote { font-size: 1.15rem; }
+  .review figcaption { font-size: .64rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel-track.moving { animation: none; }
+  .reel { overflow-x: auto; }
+}
+
+/* ===== HOME: circle arrow at the bottom of the first screen ===== */
+.down-arrow {
+  position: absolute; left: 50%; bottom: 1.8rem; width: 48px; height: 48px; margin-left: -24px;
+  display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  color: #fff; border: 1px solid rgba(255,255,255,.7); background: rgba(255,255,255,.14);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  animation: bob 2.6s ease-in-out infinite; transition: background .3s;
+}
+.down-arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.down-arrow:hover { background: rgba(255,255,255,.3); }
+@keyframes bob { 0%, 100% { transform: none; } 50% { transform: translateY(7px); } }
+@media (max-width: 760px) { .down-arrow { width: 44px; height: 44px; margin-left: -22px; bottom: 1.4rem; } }
+@media (prefers-reduced-motion: reduce) { .down-arrow { animation: none; } }
+
+/* ===== HOME: "Capture your moment" and the two buttons ===== */
+.moment { text-align: center; padding: 0 6vw; }
+.moment h2 { font-family: var(--serif); font-weight: 300; text-transform: uppercase; font-size: clamp(1.4rem, 3vw, 2.4rem); letter-spacing: .2em; padding-left: .2em; line-height: 1.3; color: var(--rose); }
+.moment-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 1.4rem; }
+.moment-btn {
+  min-width: 190px; padding: .95rem 1.6rem; border: 1px solid var(--rose); background: var(--rose); color: var(--bg);
+  font-size: .72rem; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; transition: background .3s, color .3s;
+}
+.moment-line { background: none; color: var(--rose); }
+.moment-btn:hover { background: #454a3b; color: var(--bg); }
+@media (max-width: 760px) {
+  .moment h2 { font-size: 1.15rem; letter-spacing: .16em; padding-left: .16em; }
+  .moment-buttons { gap: .5rem; margin-top: 1.1rem; }
+  .moment-btn { min-width: 0; padding: .85rem .9rem; font-size: .62rem; letter-spacing: .12em; }
+}
+
+/* ===== Booking form in the pop-up ===== */
+.book-modal { visibility: hidden; transition: opacity .22s ease, visibility 0s .22s; }
+.book-modal.open { visibility: visible; transition: opacity .22s ease; }
+.book-panel { max-width: 540px; max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); overflow-y: auto; padding: 2.4rem 2.4rem 1.8rem; }
+.book-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.4rem; margin-top: 1.5rem; text-align: left; }
+.book-form .full { grid-column: 1 / -1; }
+.book-form label { font-size: .78rem; font-weight: 400; color: var(--rose); min-width: 0; }
+.book-form small { font-size: .72rem; font-weight: 300; }
+.book-form input, .book-form select, .book-form textarea {
+  display: block; width: 100%; height: 2.6rem; margin-top: .3rem; padding: .4rem .7rem;
+  font: 400 1rem var(--sans); color: var(--ink); background: rgba(255,255,255,.45);
+  border: 1px solid #8d8f7e; border-radius: 0; -webkit-appearance: none; appearance: none;
+}
+.book-form select {
+  padding-right: 2rem; background-repeat: no-repeat; background-position: right .8rem center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23535947' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+}
+.book-form textarea { height: auto; min-height: 5rem; resize: vertical; line-height: 1.5; }
+.book-form input:focus, .book-form select:focus, .book-form textarea:focus { outline: 2px solid var(--rose); outline-offset: 0; }
+.book-form .book-trap { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.book-form .pill-btn { border: 0; cursor: pointer; font-family: var(--sans); font-weight: 400; justify-self: center; }
+.book-form .pill-btn:disabled { opacity: .6; cursor: default; }
+.book-note { font-size: .88rem; line-height: 1.5; text-align: center; color: var(--ink); }
+.book-note:empty { display: none; }
+.book-or { margin-top: 1.1rem; font-size: .8rem; color: #55574b; }
+.book-or a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .book-modal { padding: 1rem; }
+  .book-panel { max-width: 420px; padding: 1.8rem 1.3rem 1.3rem; }
+  .book-form { gap: .75rem .8rem; margin-top: 1rem; }
+}
+
+/* ===== HOME: things animate into place when you slide down ===== */
+.animate .reel, .animate .moment h2, .animate .moment-buttons { opacity: 0; }
+.animate .reel { transform: translateX(-16vw); }
+.animate .reel-back { transform: translateX(16vw); }
+.animate .moment h2 { transform: translateY(36px); }
+.animate .moment-buttons { transform: translateY(28px); }
+.animate.in .reel, .animate.in .moment h2, .animate.in .moment-buttons {
+  opacity: 1; transform: none;
+  transition: opacity .8s ease, transform 1.3s cubic-bezier(.16,1,.3,1);
+}
+.animate.in .reel { transition-delay: .3s; }
+.animate.in .reel-back { transition-delay: .42s; }
+.animate.in .moment h2 { transition-delay: .5s; }
+.animate.in .moment-buttons { transition-delay: .64s; }
+@media (prefers-reduced-motion: reduce) {
+  .animate .reel, .animate .moment h2, .animate .moment-buttons { opacity: 1; transform: none; transition: none; }
+}

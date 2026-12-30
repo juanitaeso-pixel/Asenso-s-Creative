@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body class="home">
 
@@ -44,12 +44,43 @@
         <div class="tile t4"><img src="images/liftengage.jpg" alt="Stairs session"></div>
         <div class="tile t5"><img src="images/harvard.jpg" alt="Harvard graduation"></div>
       </div>
+      <!-- Blurry cream layer: fades in over the photos as you scroll -->
+      <div class="frost" aria-hidden="true"></div>
       <div class="hero-content">
         <h1>Asenso's <em>Creative</em></h1>
-        <p>Photography</p>
-        <div class="hero-buttons">
-          <a href="#book" class="glass-btn glass-solid">Book a session</a>
-          <a href="gallery.html" class="glass-btn">See my work</a>
+        <p>Photography & Videography</p>
+        <a href="#moment" class="down-arrow" aria-label="Scroll down">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== CAPTURE YOUR MOMENT: moving photos with the title and buttons in the middle =====
+         Add a photo: copy an <img> line and change the file name. The loop is made for you. -->
+    <section class="reviews" id="moment">
+      <div class="reel">
+        <div class="reel-track">
+          <img src="images/engage.jpg" width="1333" height="2000" alt="Couple under a flower arch">
+          <img src="images/goterps.jpg" width="2000" height="1333" alt="Maryland graduates with Testudo">
+          <img src="images/stairs.jpg" width="1333" height="2000" alt="Portrait on graffiti stairs">
+          <img src="images/harvard.jpg" width="2000" height="1333" alt="Harvard Law graduate">
+        </div>
+      </div>
+
+      <div class="moment">
+        <h2>Capture your moment</h2>
+        <div class="moment-buttons">
+          <a href="#book" class="moment-btn">Book a session</a>
+          <a href="gallery.html" class="moment-btn moment-line">See full gallery</a>
+        </div>
+      </div>
+
+      <div class="reel reel-back">
+        <div class="reel-track">
+          <img src="images/party.jpg" width="1333" height="2000" alt="Portrait at a party">
+          <img src="images/horse1.jpg" width="2000" height="1333" alt="Riders on the beach">
+          <img src="images/liftengage.jpg" width="1333" height="2000" alt="Couple by a fountain">
+          <img src="images/beach.jpg" width="2000" height="1333" alt="Beach at sunset">
         </div>
       </div>
     </section>
@@ -72,6 +103,6 @@
   </footer>
 
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=18"></script>
 </body>
 </html>
